@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jesucristo · La Luz del Mundo</title>
+  <meta name="description" content="Un homenaje interactivo a Jesucristo con sus versículos más conocidos.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- NAVEGACIÓN -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav__logo">
+      <img src="assets/img/favicon.svg" alt="" width="32" height="32">
+      <span>JESÚS</span>
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__links" id="navLinks">
+      <a href="#versiculos">Versículos</a>
+      <a href="#armadura">Armadura</a>
+      <a href="#hoy">Para hoy</a>
+      <a href="#memoriza">Memoriza</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <canvas id="particles"></canvas>
+    <div class="hero__rays"></div>
+    <div class="hero__content">
+      <img src="assets/img/cruz.svg" alt="Cruz luminosa" class="hero__cross">
+      <p class="hero__pre">En honor a</p>
+      <h1 class="hero__title">
+        <span>J</span><span>E</span><span>S</span><span>U</span><span>C</span><span>R</span><span>I</span><span>S</span><span>T</span><span>O</span>
+      </h1>
+      <p class="hero__typed"><span id="typed"></span><span class="caret">|</span></p>
+      <a href="#versiculos" class="btn btn--gold">Descubre su Palabra</a>
+    </div>
+    <a href="#versiculos" class="hero__scroll" aria-label="Bajar">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- CONTADOR / FRASE -->
+  <section class="banner reveal">
+    <img src="assets/img/paloma.svg" alt="Paloma" class="banner__dove">
+    <blockquote>
+      “Yo soy el camino, y la verdad, y la vida”
+      <cite>Juan 14:6</cite>
+    </blockquote>
+  </section>
+
+  <!-- VERSÍCULOS -->
+  <section class="section" id="versiculos">
+    <div class="section__head reveal">
+      <span class="tag">Palabra viva</span>
+      <h2>Los versículos más sonados</h2>
+      <p>Toca cualquier tarjeta para leerla completa, escucharla en voz alta o copiarla.</p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="chip is-active" data-filter="todos">Todos</button>
+      <button class="chip" data-filter="fe">Fe</button>
+      <button class="chip" data-filter="fuerza">Fuerza</button>
+      <button class="chip" data-filter="amor">Amor</button>
+      <button class="chip" data-filter="sabiduria">Sabiduría</button>
+      <button class="chip" data-filter="favoritos">★ Favoritos</button>
+    </div>
+    <div class="grid" id="versesGrid"></div>
+  </section>
+
+  <!-- ARMADURA DE DIOS -->
+  <section class="section section--dark" id="armadura">
+    <div class="section__head reveal">
+      <span class="tag">Efesios 6:10-18</span>
+      <h2>Vístete con la armadura de Dios</h2>
+      <p>Selecciona cada pieza para equiparla y descubrir lo que significa.</p>
+    </div>
+
+    <div class="armor reveal">
+      <div class="armor__pieces" id="armorPieces"></div>
+
+      <div class="armor__stage">
+        <div class="armor__ring">
+          <svg viewBox="0 0 120 120" class="armor__progress">
+            <circle cx="60" cy="60" r="54" class="track"/>
+            <circle cx="60" cy="60" r="54" class="bar" id="armorBar"/>
+          </svg>
+          <div class="armor__count"><strong id="armorCount">0</strong>/6</div>
+        </div>
+        <div class="armor__detail" id="armorDetail">
+          <h3>Fortalécete en el Señor</h3>
+          <p>“Por lo demás, hermanos míos, confortaos en el Señor, y en la potencia de su fortaleza.”</p>
+          <span class="ref">Efesios 6:10</span>
+        </div>
+        <button class="btn btn--ghost" id="armorReset">Reiniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERSÍCULO PARA HOY -->
+  <section class="section" id="hoy">
+    <div class="section__head reveal">
+      <span class="tag">Una palabra para ti</span>
+      <h2>Tu versículo para hoy</h2>
+    </div>
+    <div class="today reveal">
+      <div class="today__card" id="todayCard">
+        <p class="today__text" id="todayText">Pulsa el botón y recibe una palabra.</p>
+        <span class="today__ref" id="todayRef">—</span>
+      </div>
+      <div class="today__actions">
+        <button class="btn btn--gold" id="todayBtn">Recibir versículo</button>
+        <button class="btn btn--ghost" id="todaySpeak" aria-label="Escuchar">🔊 Escuchar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORIZA -->
+  <section class="section section--dark" id="memoriza">
+    <div class="section__head reveal">
+      <span class="tag">Guárdala en tu corazón</span>
+      <h2>Reto de memorización</h2>
+      <p>Completa las palabras que faltan. ¡Pon a prueba tu memoria!</p>
+    </div>
+    <div class="quiz reveal">
+      <div class="quiz__top">
+        <select id="quizSelect" aria-label="Elegir versículo"></select>
+        <div class="quiz__level">
+          <label>Dificultad</label>
+          <input type="range" id="quizLevel" min="1" max="3" value="1">
+        </div>
+      </div>
+      <p class="quiz__text" id="quizText"></p>
+      <div class="quiz__actions">
+        <button class="btn btn--gold" id="quizCheck">Verificar</button>
+        <button class="btn btn--ghost" id="quizNew">Otro intento</button>
+      </div>
+      <p class="quiz__result" id="quizResult"></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img src="assets/img/cruz.svg" alt="" width="28">
+    <p>“Jesucristo es el mismo ayer, y hoy, y por los siglos.” <em>— Hebreos 13:8</em></p>
+    <small>Textos bíblicos: Reina-Valera 1909 (dominio público), con ortografía actualizada.</small>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalRef">
+      <button class="modal__close" data-close aria-label="Cerrar">×</button>
+      <span class="tag" id="modalTema"></span>
+      <h3 id="modalRef"></h3>
+      <div class="modal__text" id="modalText"></div>
+      <p class="modal__reflection" id="modalReflection"></p>
+      <div class="modal__actions">
+        <button class="btn btn--gold" id="modalSpeak">🔊 Escuchar</button>
+        <button class="btn btn--ghost" id="modalCopy">📋 Copiar</button>
+        <button class="btn btn--ghost" id="modalFav">☆ Favorito</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
